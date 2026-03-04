@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Register</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <h1>Create Account</h1>
+      <p class="muted">Email verification is required before login.</p>
+      <div id="queryMsg" class="hidden"></div>
+      <form action="register" method="post">
+        <div class="field"><label>Name</label><input name="name" required></div>
+        <div class="field"><label>Email</label><input type="email" name="email" required></div>
+        <div class="field"><label>Password</label><input type="password" name="password" minlength="8" required></div>
+        <div class="row">
+          <div class="field"><label>Class / Semester</label><input name="classSem"></div>
+          <div class="field"><label>Year</label><input name="yearDetail" placeholder="1st year"></div>
+        </div>
+        <div class="field"><label>Goal</label><input name="goal"></div>
+        <div class="field">
+          <label>About Me (50-200 words, optional)</label>
+          <textarea name="aboutMe"></textarea>
+        </div>
+        <div class="field">
+          <label>Theme Preference</label>
+          <select name="theme">
+            <option value="auto">Auto by time</option>
+            <option value="morning">Morning</option>
+            <option value="afternoon">Afternoon</option>
+            <option value="evening">Evening</option>
+            <option value="night">Night</option>
+          </select>
+        </div>
+        <button type="submit">Register</button>
+      </form>
+      <p class="muted">Already registered but not verified? <a href="verify.html">Verify account</a></p>
+      <p class="muted">Already registered? <a href="login.html">Login</a></p>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

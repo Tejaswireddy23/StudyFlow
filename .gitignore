@@ -1,0 +1,28 @@
+# Build outputs
+*.class
+out/
+target/
+bin/
+
+# Java / IDE
+.classpath
+.project
+.settings/
+.idea/
+*.iml
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Runtime / logs
+logs/
+*.log
+
+# Local credentials (do not commit)
+scripts/studyflow-env.ps1
+webapp/WEB-INF/classes/studyflow.properties
+
+# Keep template only
+!scripts/studyflow-env.sample.ps1

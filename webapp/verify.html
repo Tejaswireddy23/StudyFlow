@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Verify Email</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card">
+      <h1>Verify Email</h1>
+      <p class="muted">Enter the verification code sent to your email.</p>
+      <div id="queryMsg" class="hidden"></div>
+      <div id="mailStatusMsg" class="hidden"></div>
+      <div id="devCodeMsg" class="hidden"></div>
+
+      <form action="verify" method="post">
+        <div class="field"><label>Email</label><input id="verifyEmail" type="email" name="email" required></div>
+        <div class="field"><label>Verification Code</label><input id="verifyCode" type="text" name="code" maxlength="6" required></div>
+        <button type="submit">Verify Account</button>
+      </form>
+
+      <form action="resend-verification" method="post">
+        <div class="field">
+          <label>Resend to Email</label>
+          <input id="resendEmail" type="email" name="email" required>
+        </div>
+        <button class="ghost" type="submit">Resend Code</button>
+      </form>
+
+      <p class="muted"><a href="login.html">Back to login</a></p>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

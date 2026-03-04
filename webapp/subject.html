@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Subject</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Subject Page</div>
+      <a class="pdf-link" href="subjects.html">[Back] Subjects</a>
+      <a class="pdf-link" href="home.html">[Back] Dashboard</a>
+    </aside>
+    <main class="main">
+      <section class="grid">
+        <article class="card span-12">
+          <h2 id="subjectTitle">Subject</h2>
+          <p class="muted" id="subjectMeta"></p>
+        </article>
+        <article class="card span-4">
+          <h3>Upload PDF</h3>
+          <form id="subjectPdfUploadForm">
+            <input id="subjectIdHidden" type="hidden">
+            <div class="field"><input id="subjectPdfFile" type="file" accept="application/pdf" multiple required></div>
+            <button type="submit">Upload</button>
+          </form>
+          <div id="subjectPdfList"></div>
+        </article>
+        <article class="card span-8">
+          <h3>Embedded Viewer</h3>
+          <iframe id="pdfViewer" title="PDF Viewer" class="pdf-frame"></iframe>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>

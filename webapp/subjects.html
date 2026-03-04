@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Subjects</title>
+  <link rel="stylesheet" href="css/styles.css?v=subjects_manager_v1">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">StudyFlow</div>
+      <a class="pdf-link" href="home.html">Dashboard</a>
+      <a class="pdf-link" href="subjects.html">Subjects</a>
+      <a class="pdf-link" href="stopwatch.html">Focus Timer</a>
+      <form action="logout" method="post">
+        <button class="ghost" type="submit">Logout</button>
+      </form>
+    </aside>
+
+    <main class="main">
+      <div id="pageMessage" class="msg hidden"></div>
+
+      <section class="card">
+        <h2>Subject Manager</h2>
+        <p class="muted">Add subject once with type and notes. It will auto-appear in the correct section.</p>
+        <form id="subjectForm">
+          <div class="row">
+            <div class="field">
+              <label>Subject Name</label>
+              <input id="subjectName" placeholder="Data Structures / Web Technology" required>
+            </div>
+            <div class="field">
+              <label>Type</label>
+              <select id="subjectType">
+                <option value="semester">Semester</option>
+                <option value="skill">Skill / Technical</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Semester</label>
+              <input id="subjectSemester" placeholder="Sem 3 / optional">
+            </div>
+          </div>
+          <div class="field">
+            <label>Notes</label>
+            <textarea id="subjectNotes" placeholder="Add short notes about syllabus, important topics, links..."></textarea>
+          </div>
+          <button type="submit">Add Subject</button>
+        </form>
+      </section>
+
+      <section class="grid subject-manager-grid">
+        <article class="card span-6">
+          <h3>Semester Subjects</h3>
+          <div id="semesterSubjectList"></div>
+        </article>
+        <article class="card span-6">
+          <h3>Skill / Technical Subjects</h3>
+          <div id="skillSubjectList"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <script src="js/app.js?v=subjects_manager_v1"></script>
+</body>
+</html>

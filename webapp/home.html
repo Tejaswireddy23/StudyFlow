@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Home</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app home-layout">
+    <aside id="homeDrawer" class="sidebar drawer-closed">
+      <div class="brand">StudyFlow</div>
+      <p class="muted" style="padding:0 14px; margin-top:0;">Focus. Learn. Grow.</p>
+      <p class="muted" style="padding:0 14px; margin:14px 0 6px; text-transform:uppercase; letter-spacing:1px;">Account</p>
+      <button class="nav-btn" data-nav="profile">Profile</button>
+      <button class="nav-btn" data-nav="resume">Resume</button>
+
+      <p class="muted" style="padding:0 14px; margin:14px 0 6px; text-transform:uppercase; letter-spacing:1px;">Main</p>
+      <button class="nav-btn active" data-nav="dashboard">Dashboard</button>
+      <button class="nav-btn" data-nav="library">Subjects Library</button>
+      <button class="nav-btn" data-nav="tasks">Tasks</button>
+      <button class="nav-btn" data-nav="focus">Stopwatch</button>
+      <a class="pdf-link" href="stopwatch.html">Full Stopwatch Page</a>
+      <form action="logout" method="post">
+        <button class="ghost" type="submit">Logout</button>
+      </form>
+    </aside>
+
+    <main class="main">
+      <div class="dashboard-topbar">
+        <button id="navMenuBtn" class="menu-btn" type="button">&#9776;</button>
+        <h2 class="dashboard-topbar-title">StudyFlow</h2>
+        <form action="logout" method="post" class="topbar-logout-form">
+          <button class="ghost topbar-logout-btn" type="submit">Logout</button>
+        </form>
+      </div>
+      <div id="pageMessage" class="msg hidden"></div>
+
+      <section data-section="dashboard" class="grid dashboard-grid-v2">
+        <article class="card span-12 dash-hero-v2">
+          <div>
+            <p class="dash-overline">StudyFlow Dashboard</p>
+            <h2 class="dash-greeting-v2"><span id="greetingText">Welcome</span>, <span id="welcomeName">Learner</span></h2>
+            <p class="muted" id="todayProgress"></p>
+          </div>
+          <img id="photoPreview" class="dash-avatar-v2" alt="profile" src="https://images.unsplash.com/photo-1527980965255-d3b416303d12?auto=format&fit=crop&w=500&q=60">
+        </article>
+
+        <article class="card span-12 dash-quote-v2">
+          <p id="quoteText">Loading daily quote...</p>
+        </article>
+
+        <article class="card span-4 dash-stat-v2">
+          <p class="muted">Tasks Today</p>
+          <h3 id="todayProgressStat">0/0</h3>
+        </article>
+        <article class="card span-4 dash-stat-v2">
+          <p class="muted">Day Streak</p>
+          <h3><span id="streakCount">0</span></h3>
+        </article>
+        <article class="card span-4 dash-stat-v2">
+          <p class="muted">Focus Goal</p>
+          <h3 id="dashGoal">-</h3>
+        </article>
+
+        <article class="card span-6 dash-card-v2">
+          <h3>Quick Actions</h3>
+          <div class="field">
+            <label>Theme</label>
+            <select id="themeSelect">
+              <option value="auto">Auto by time</option>
+              <option value="morning">Morning</option>
+              <option value="afternoon">Afternoon</option>
+              <option value="evening">Evening</option>
+              <option value="night">Night</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="button" id="goTasks">Open Tasks</button>
+            <button type="button" id="goLibrary" class="ghost">Open Library</button>
+          </div>
+        </article>
+
+        <article class="card span-6 dash-card-v2">
+          <h3>Academic Snapshot</h3>
+          <p class="muted">Class / Semester</p>
+          <p class="dash-info-v2" id="dashClassSem">-</p>
+          <p class="muted">Year</p>
+          <p class="dash-info-v2" id="dashYear">-</p>
+        </article>
+      </section>
+
+      <section data-section="tasks" class="grid hidden">
+        <article class="card span-6">
+          <h3>Add Today Task</h3>
+          <form id="taskForm">
+            <div class="field"><input id="taskTitle" placeholder="Task title" required></div>
+            <div class="field"><label>Reminder Time</label><input id="taskReminder" type="time"></div>
+            <button type="submit">Add Task</button>
+          </form>
+        </article>
+        <article class="card span-6">
+          <h3>Today's Tasks</h3>
+          <div id="taskList"></div>
+        </article>
+      </section>
+
+      <section data-section="library" class="grid hidden">
+        <article class="card span-12">
+          <h3>Library</h3>
+          <p class="muted">Add subjects once. They are auto-classified by type and each subject supports PDF uploads.</p>
+          <form id="libraryForm">
+            <div class="row">
+              <div class="field"><label>Subject Name</label><input id="librarySubjectName" required></div>
+              <div class="field">
+                <label>Type</label>
+                <select id="librarySubjectType">
+                  <option value="semester">Semester</option>
+                  <option value="skill">Skill / Technical</option>
+                </select>
+              </div>
+              <div class="field"><label>Semester</label><input id="librarySubjectSemester" placeholder="Sem 4 (optional)"></div>
+            </div>
+            <div class="field">
+              <label>Notes</label>
+              <textarea id="librarySubjectNotes" placeholder="Syllabus notes, key topics, references..."></textarea>
+            </div>
+            <div class="field">
+              <label>Subject PDFs (optional)</label>
+              <input id="librarySubjectPdf" type="file" accept="application/pdf" multiple>
+            </div>
+            <button type="submit">Add Subject</button>
+          </form>
+        </article>
+        <article class="card span-6">
+          <h3>Semester Subjects</h3>
+          <div id="librarySemesterList"></div>
+        </article>
+        <article class="card span-6">
+          <h3>Skill / Technical Subjects</h3>
+          <div id="librarySkillList"></div>
+        </article>
+      </section>
+
+      <section data-section="profile" class="grid hidden">
+        <article class="card span-12 profile-card-v2">
+          <div class="profile-title-v2">
+            <div class="profile-title-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="4"></circle>
+                <path d="M4 20c0-4.4 3.6-8 8-8s8 3.6 8 8"></path>
+              </svg>
+            </div>
+            <h2>Profile</h2>
+          </div>
+          <h3 class="profile-subtitle-v2">Your Information</h3>
+          <form id="profileForm">
+            <div class="profile-head-v2">
+              <div class="profile-avatar-wrap">
+                <img id="profilePhotoLarge" alt="profile photo">
+                <button type="button" id="profilePhotoBtn" class="profile-photo-btn" aria-label="Update profile photo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                    <circle cx="12" cy="13" r="4"></circle>
+                  </svg>
+                </button>
+              </div>
+              <div class="profile-head-text">
+                <h3 id="profileDisplayName">Learner</h3>
+                <p class="muted" id="profileEmailDisplay">email@example.com</p>
+              </div>
+            </div>
+
+            <div class="profile-grid-v2">
+              <div class="field"><label>Full Name</label><input id="profileName" required></div>
+              <div class="field"><label>Class / Year</label><input id="yearDetail" placeholder="e.g., B.Tech 3rd Year"></div>
+              <div class="field"><label>Semester</label><input id="classSemester" placeholder="e.g., Semester 4"></div>
+              <div class="field"><label>Goal</label><input id="goal" placeholder="e.g., Crack GATE 2026"></div>
+            </div>
+
+            <div class="field">
+              <label>About Me (50-200 words)</label>
+              <textarea id="aboutMe" placeholder="Write about your academic focus and long-term direction."></textarea>
+            </div>
+            <input id="photo" type="hidden">
+            <button type="submit">Save Profile</button>
+          </form>
+        </article>
+      </section>
+
+      <section data-section="resume" class="grid hidden">
+        <article class="card span-12">
+          <h3>Resume Section</h3>
+          <p class="muted">Add your resume summary and optional public resume link.</p>
+          <form id="resumeForm">
+            <div class="field">
+              <label>Resume Link</label>
+              <input id="resumeLink" type="url" placeholder="https://...">
+            </div>
+            <div class="field">
+              <label>Resume Summary</label>
+              <textarea id="resumeText" placeholder="Education, skills, projects, achievements..."></textarea>
+            </div>
+            <button type="submit">Save Resume Details</button>
+          </form>
+        </article>
+      </section>
+
+      <section data-section="focus" class="grid hidden">
+        <article class="card span-8">
+          <h3>Embedded Focus Stopwatch</h3>
+          <p class="muted">Use this while working in dashboard. Includes pomodoro presets and task-based tracking.</p>
+          <div id="timerDisplay" class="timer">00:00:00</div>
+          <div class="row">
+            <button id="widgetPomodoro" type="button">Pomodoro 25m</button>
+            <button id="widgetShortBreak" class="ghost" type="button">Short Break 5m</button>
+            <button id="widgetLongBreak" class="ghost" type="button">Long Break 15m</button>
+          </div>
+          <div class="field">
+            <label>Task-Based Timer</label>
+            <select id="widgetTask"></select>
+          </div>
+          <p class="muted" id="widgetTaskStats">Task time: 00:00:00</p>
+          <div class="row">
+            <input id="widgetTarget" type="number" min="1" placeholder="Target minutes (optional)">
+            <button id="widgetStart" type="button">Start</button>
+            <button id="widgetPause" class="ghost" type="button">Pause</button>
+            <button id="widgetReset" class="ghost" type="button">Reset</button>
+          </div>
+        </article>
+      </section>
+    </main>
+    <div id="drawerOverlay" class="drawer-overlay hidden"></div>
+  </div>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

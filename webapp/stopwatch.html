@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Stopwatch</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main class="auth-wrap">
+    <section class="auth-card" style="max-width:680px;">
+      <h1>Focus Stopwatch</h1>
+      <p class="muted">Standalone stopwatch with optional target duration and pomodoro presets.</p>
+      <div id="fullTimerDisplay" class="timer">00:00:00</div>
+      <div class="row">
+        <button id="fullPomodoro" type="button">Pomodoro 25m</button>
+        <button id="fullShortBreak" class="ghost" type="button">Short Break 5m</button>
+        <button id="fullLongBreak" class="ghost" type="button">Long Break 15m</button>
+      </div>
+      <div class="field">
+        <label>Task-Based Timer</label>
+        <select id="fullTask"></select>
+      </div>
+      <p class="muted" id="fullTaskStats">Task time: 00:00:00</p>
+      <div class="row">
+        <input id="fullTarget" type="number" min="1" placeholder="Target minutes (optional)">
+        <button id="fullStart" type="button">Start</button>
+        <button id="fullPause" class="ghost" type="button">Pause</button>
+        <button id="fullReset" class="ghost" type="button">Reset</button>
+      </div>
+      <p class="muted">Task-based timer: choose a task reminder time in dashboard tasks and this timer helps enforce focus blocks.</p>
+      <a href="home.html">Back to Dashboard</a>
+    </section>
+  </main>
+  <script src="js/app.js"></script>
+</body>
+</html>

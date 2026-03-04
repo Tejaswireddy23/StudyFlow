@@ -1,0 +1,13 @@
+$env:STUDYFLOW_DB_URL="jdbc:mysql://localhost:3306/studyflow?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC"
+$env:STUDYFLOW_DB_USER="root"
+$env:STUDYFLOW_DB_PASSWORD="root"
+
+$env:STUDYFLOW_SMTP_ENABLED="true"
+$env:STUDYFLOW_SMTP_HOST="smtp.gmail.com"
+$env:STUDYFLOW_SMTP_PORT="587"
+$env:STUDYFLOW_SMTP_STARTTLS="true"
+$env:STUDYFLOW_SMTP_USER="yourgmail@gmail.com"
+$env:STUDYFLOW_SMTP_PASS="your_16_char_gmail_app_password"
+$env:STUDYFLOW_SMTP_FROM="yourgmail@gmail.com"
+$env:STUDYFLOW_SMTP_FROM_NAME="StudyFlow"
+$env:STUDYFLOW_BASE_URL="http://localhost:8080/StudyFlow"
